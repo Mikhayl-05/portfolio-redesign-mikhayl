@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mikhayl | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+
+  <style>
+    :root {
+      --green: #39FF14;
+      --green-dim: #22c55e;
+      --green-glow: rgba(57,255,20,0.3);
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --card: #13131a;
+      --border: rgba(57,255,20,0.15);
+      --text: #e8e8f0;
+      --text-muted: #888899;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--green-dim); border-radius: 2px; }
+
+    /* ── FONTS ── */
+    .font-display { font-family: var(--font-display); }
+    .font-mono { font-family: var(--font-mono); }
+    .font-body { font-family: var(--font-body); }
+
+    /* ── GLOW TEXT ── */
+    .glow {
+      color: var(--green);
+      text-shadow: 0 0 20px var(--green-glow), 0 0 60px rgba(57,255,20,0.15);
+    }
+    .glow-sm { text-shadow: 0 0 10px var(--green-glow); }
+
+    /* ── NEON BORDER ── */
+    .neon-border {
+      border: 1px solid var(--border);
+      box-shadow: inset 0 0 30px rgba(57,255,20,0.03), 0 0 1px var(--green-dim);
+    }
+    .neon-border:hover {
+      border-color: rgba(57,255,20,0.4);
+      box-shadow: inset 0 0 40px rgba(57,255,20,0.06), 0 0 20px rgba(57,255,20,0.1);
+    }
+
+    /* ── PRELOADER ── */
+    #preloader {
+      position: fixed; inset: 0;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease;
+    }
+    #preloader .preloader-media {
+      max-width: 160px; max-height: 160px;
+      object-fit: contain; margin-bottom: 24px;
+      border-radius: 16px;
+      filter: drop-shadow(0 0 20px var(--green-glow));
+    }
+    .loading-bar {
+      width: 200px; height: 2px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .loading-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--green-dim));
+      border-radius: 99px;
+      animation: loadBar 2.5s ease forwards;
+      box-shadow: 0 0 10px var(--green-glow);
+    }
+    @keyframes loadBar { from { width: 0% } to { width: 100% } }
+    .loading-txt {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--green);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 12px;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px) saturate(1.5);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover { color: var(--green); }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active { color: var(--green); }
+    .nav-link.active::after { width: 100%; }
+
+    /* hamburger */
+    .ham-line {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--text-muted);
+      transition: all 0.3s;
+    }
+    #mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px 32px;
+      background: rgba(10,10,15,0.97);
+      border-bottom: 1px solid var(--border);
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu .nav-link { padding: 8px 0; font-size: 0.85rem; }
+
+    /* music btn */
+    .music-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+      background: transparent;
+    }
+    .music-btn:hover { border-color: var(--green); box-shadow: 0 0 10px var(--green-glow); }
+    .music-btn.playing { border-color: var(--green); box-shadow: 0 0 12px var(--green-glow); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 80px 24px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('img/background/background.jpg');
+      background-size: cover; background-position: center;
+      opacity: 0.15;
+      filter: saturate(0.3);
+    }
+    .hero-gradient {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(57,255,20,0.05) 0%, transparent 70%),
+                  linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(57,255,20,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,20,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at center, black 40%, transparent 100%);
+    }
+    .avatar-ring {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(from 0deg, var(--green), transparent, var(--green));
+      animation: spin 8s linear infinite;
+      margin-bottom: 24px;
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -3px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      background: rgba(57,255,20,0.05);
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.5s infinite;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 3px; color: var(--text-muted);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-6px)} }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    /* ── ABOUT CARDS ── */
+    .about-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green-dim), transparent);
+    }
+    .about-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .about-num {
+      font-family: var(--font-mono);
+      font-size: 5rem;
+      font-weight: 700;
+      color: rgba(57,255,20,0.07);
+      position: absolute; top: -10px; right: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ── CHIBI ── */
+    .chibi {
+      cursor: pointer;
+      transition: filter 0.2s;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+      position: absolute;
+      z-index: 10;
+    }
+    .chibi:hover {
+      filter: drop-shadow(0 0 15px var(--green-glow)) drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+    }
+    @keyframes wiggle {
+      0%,100%{transform:rotate(-5deg)}
+      50%{transform:rotate(5deg)}
+    }
+    .chibi:active { animation: wiggle 0.3s infinite; }
+
+    /* ── PAMERAN GRID ── */
+    .pameran-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .pameran-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .pameran-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,0.6), 0 0 30px rgba(57,255,20,0.08); }
+    .pameran-card:hover::after { border-color: rgba(57,255,20,0.3); }
+    .pameran-card img { transition: transform 0.5s ease; }
+    .pameran-card:hover img { transform: scale(1.05); }
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: rgba(57,255,20,0.1);
+      color: var(--green);
+      padding: 3px 10px;
+      border-radius: 99px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    /* ── GITHUB SECTION ── */
+    .github-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .github-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+    .github-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 20px rgba(57,255,20,0.07); }
+    .github-card:hover::before { border-color: rgba(57,255,20,0.4); }
+    .lang-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .github-stat {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* ── SKILLS ── */
+    .skill-item {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .skill-item:hover {
+      border-color: rgba(57,255,20,0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 20px rgba(57,255,20,0.1);
+    }
+    .skill-item::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--green-dim));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .skill-item:hover::after { transform: scaleX(1); }
+
+    /* ── CONTACT / SUPPORT ── */
+    .support-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--green);
+      color: #000;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      padding: 14px 32px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .support-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: transform 0.4s;
+    }
+    .support-btn:hover::before { transform: translateX(100%); }
+    .support-btn:hover { box-shadow: 0 0 30px var(--green-glow), 0 8px 30px rgba(57,255,20,0.3); transform: translateY(-2px); }
+
+    /* ── TYPEWRITER ── */
+    .tw-cursor {
+      border-right: 2px solid var(--green);
+      animation: twBlink 0.75s step-end infinite;
+      padding-right: 3px;
+    }
+    @keyframes twBlink { 0%,50%{border-color:var(--green)} 51%,100%{border-color:transparent} }
+
+    /* ── MODALS ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9998;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 480px;
+      width: calc(100% - 40px);
+      position: relative;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.3s;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 30px rgba(57,255,20,0.05);
+    }
+    .modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+      background: transparent;
+    }
+    .modal-close:hover { border-color: var(--green); color: var(--green); }
+
+    /* easter egg popup */
+    #easter-egg {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+    }
+    #easter-egg.hidden { display: none; }
+    .easter-box {
+      background: var(--card);
+      border: 1px solid rgba(57,255,20,0.4);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 420px;
+      width: calc(100% - 40px);
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 50px rgba(57,255,20,0.15), 0 40px 80px rgba(0,0,0,0.7);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popIn { from{opacity:0;transform:scale(0.7)} to{opacity:1;transform:scale(1)} }
+    .easter-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    /* pameran detail page */
+    #pameran-page {
+      background: var(--bg2);
+      min-height: 100vh;
+      padding: 60px 24px;
+    }
+    .pameran-back {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: gap 0.2s;
+      background: none; border: none;
+    }
+    .pameran-back:hover { gap: 12px; }
+
+    /* music popup */
+    #music-popup {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9990;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.5s;
+    }
+    #music-popup.visible { opacity: 1; pointer-events: all; }
+    #music-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      max-width: 360px;
+      width: calc(100% - 40px);
+      text-align: center;
+      transform: scale(0.85);
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    #music-popup.visible #music-box { transform: scale(1); }
+
+    /* social icons */
+    .social-link {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      color: var(--text-muted);
+    }
+    .social-link:hover { border-color: var(--green); color: var(--green); box-shadow: 0 0 15px var(--green-glow); }
+
+    /* ── MEDIA WRAPPER ── */
+    .media-wrapper {
+      aspect-ratio: 16/9;
+      background: #000;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .media-wrapper img, .media-wrapper video { width: 100%; height: 100%; object-fit: contain; }
+    .slider-btn {
+      position: absolute;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 12px;
+    }
+    .slider-btn:hover { background: var(--green); color: #000; border-color: var(--green); }
+
+    /* ── RASA POPUP ── */
+    #rasa-popup {
+      position: fixed; inset: 0; z-index: 9997;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(10px);
+    }
+    #rasa-popup.hidden { display: none; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.active { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+    /* stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* ── IMAGE MODAL ── */
+    #image-modal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: none;
+      justify-content: center; align-items: center;
+      z-index: 9999;
+      cursor: zoom-out;
+    }
+    #image-modal img { max-width: 95vw; max-height: 95vh; object-fit: contain; border-radius: 8px; }
+
+    /* ── KONAMI / SKILL MODAL ── */
+    #skill-modal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9990;
+      transition: opacity 0.3s;
+    }
+    #skill-modal.hidden { display: none; }
+    #modal-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 400px;
+      width: calc(100% - 32px);
+      position: relative;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ── CANVAS ── */
+    #fireworks-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* ── GITHUB CONTRIBUTION GRAPH PLACEHOLDER ── */
+    .contrib-cell {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      background: #1a1a25;
+      transition: background 0.2s;
+    }
+    .contrib-cell.l1 { background: rgba(57,255,20,0.15); }
+    .contrib-cell.l2 { background: rgba(57,255,20,0.35); }
+    .contrib-cell.l3 { background: rgba(57,255,20,0.6); }
+    .contrib-cell.l4 { background: var(--green); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 32px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+    }
+    footer span { color: var(--green); }
+
+    /* ── KONAMI HIT OVERLAY ── */
+    #konami-flash {
+      position: fixed; inset: 0;
+      background: rgba(57,255,20,0.15);
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0;
+      transition: opacity 0.1s;
+    }
+
+    /* media query */
+    @media (max-width: 768px) {
+      .about-card { padding: 24px; }
+      .chibi { display: none; }
+    }
+
+    /* glitch title effect on hover */
+    .glitch {
+      position: relative;
+    }
+    .glitch:hover::before {
+      content: attr(data-text);
+      position: absolute; left: 2px; top: 0;
+      color: #0ff;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+      transform: translateX(-2px);
+      animation: glitch1 0.4s infinite;
+      opacity: 0.7;
+    }
+    .glitch:hover::after {
+      content: attr(data-text);
+      position: absolute; left: -2px; top: 0;
+      color: #f0f;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+      transform: translateX(2px);
+      animation: glitch2 0.4s infinite;
+      opacity: 0.7;
+    }
+    @keyframes glitch1 { 0%,100%{clip-path:polygon(0 0,100% 0,100% 35%,0 35%)} 50%{clip-path:polygon(0 15%,100% 15%,100% 50%,0 50%)} }
+    @keyframes glitch2 { 0%,100%{clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%)} 50%{clip-path:polygon(0 50%,100% 50%,100% 85%,0 85%)} }
+
+    /* loading dots */
+    .loading-dots::after {
+      content: '...';
+      animation: dots 1.2s steps(4,end) infinite;
+    }
+    @keyframes dots {
+      0%,25%{content:'.'}
+      50%{content:'..'}
+      75%,100%{content:'...'}
+    }
+
+    /* github section */
+    .gh-skeleton {
+      background: linear-gradient(90deg, var(--card) 25%, rgba(57,255,20,0.04) 50%, var(--card) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer { to{background-position:-200% 0} }
+  </style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <img src="img/background/loading.gif" alt="Loading" class="preloader-media">
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  <div class="loading-txt">Initializing<span class="loading-dots"></span></div>
+</div>
+
+<!-- KONAMI FLASH -->
+<div id="konami-flash"></div>
+
+<!-- CANVAS PARTICLES -->
+<canvas id="fireworks-canvas"></canvas>
+
+<!-- AUDIO -->
+<audio id="bg-music" src="musik/About you 1975.mp3" loop></audio>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- NAVBAR -->
+<!-- ═══════════════════════════════════════ -->
+<nav id="navbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:36px;height:36px;border-radius:50%;padding:2px;background:conic-gradient(from 0deg,var(--green),transparent,var(--green));animation:spin 6s linear infinite">
+      <img src="img/profil/profil.jpg" alt="Mikhayl" style="width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg)">
+    </div>
+    <span style="font-family:var(--font-display);font-weight:700;font-size:1rem">Mikhayl</span>
+  </div>
+
+  <div class="hidden md:flex items-center gap-8">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#person" class="nav-link">Personality</a>
+    <a href="#daily" class="nav-link">Daily</a>
+    <a href="#projects" class="nav-link">Display</a>
+    <a href="#github" class="nav-link">GitHub</a>
+    <a href="#otherskills" class="nav-link">Skills</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px">
+    <button id="music-toggle" class="music-btn" title="Play/Pause Music">▶</button>
+    <button id="ham-btn" class="md:hidden" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:5px">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="#about" class="nav-link">About</a>
+  <a href="#person" class="nav-link">Personality</a>
+  <a href="#daily" class="nav-link">Daily</a>
+  <a href="#projects" class="nav-link">Display</a>
+  <a href="#github" class="nav-link">GitHub</a>
+  <a href="#otherskills" class="nav-link">Skills</a>
+  <a href="#contact" class="nav-link">Contact</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- HERO -->
+<!-- ═══════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-gradient"></div>
+
+  <div style="position:relative;z-index:5;display:flex;flex-direction:column;align-items:center">
+    <div class="hero-badge">
+      Available for collaboration
+    </div>
+
+    <div class="avatar-ring">
+      <img src="img/profil/profil.jpg" alt="Mikhayl">
+    </div>
+
+    <h1 class="hero-name glow glitch" data-text="MIKHAYL">MIKHAYL</h1>
+
+    <p style="font-family:var(--font-mono);font-size:0.8rem;letter-spacing:3px;color:var(--text-muted);margin-top:12px;text-transform:uppercase">
+      / Designer · Dev · Creator /
+    </p>
+
+    <div style="display:flex;gap:16px;margin-top:28px">
+      <a href="https://instagram.com/mhmyl_" target="_blank" class="social-link" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3zm5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+      </a>
+      <a href="https://wa.me/6285398285037" target="_blank" class="social-link" title="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.946 11.946 0 0012 0C5.373 0 0 5.373 0 12c0 2.109.554 4.082 1.516 5.844L0 24l6.408-1.513A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12 0-3.195-1.25-6.186-3.48-8.52zm-2.27 13.49c-.193.54-1.129 1.027-1.588 1.086-.425.053-.956.074-2.414-.68-3.284-1.454-5.406-5.107-5.556-5.354-.15-.248-1.268-1.842-1.268-3.515 0-1.673.879-2.494 1.19-2.833.31-.339.677-.423.902-.423.226 0 .447.003.642.007.21.005.492-.08.77.588.277.668.944 2.315 1.028 2.488.083.174.138.38.003.614-.135.233-.203.38-.405.59-.202.21-.426.468-.608.63-.202.181-.417.381-.298.646.119.264.527 1.072 1.13 1.736.78.842 1.446 1.126 1.667 1.255.22.129.347.108.475-.065.128-.174.548-.64.693-.857.145-.218.294-.18.507-.107.212.073 1.336.63 1.562.743.226.114.377.17.433.266.057.096.057.554-.136 1.093z"/></svg>
+      </a>
+      <a href="https://github.com/mikhayl" target="_blank" class="social-link" title="GitHub" id="hero-github-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12L2 6h12z"/></svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- MUSIC POPUP -->
+<!-- ═══════════════════════════════════════ -->
+<div id="music-popup">
+  <div id="music-box">
+    <button id="music-close" class="modal-close">&times;</button>
+    <div style="font-size:2rem;margin-bottom:12px">🎵</div>
+    <h2 style="font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin-bottom:8px">Play background music?</h2>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;line-height:1.6">Buat vibe terbaik waktu explore portfolio ini</p>
+    <button id="music-ok" class="support-btn" style="width:100%;justify-content:center">▶ &nbsp;Play Music</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- ABOUT ME SECTION 1 -->
+<!-- ═══════════════════════════════════════ -->
+<section id="about" style="padding:120px 24px;max-width:1100px;margin:0 auto;position:relative">
+
+  <!-- chibi decorations -->
+  <img id="sticker-chibi-1" class="chibi" src="img/background/chibi1.png" alt="Chibi"
+    style="width:90px;top:-20px;right:40px;transform:rotate(12deg)">
+  <audio id="chibi-voice-1" src="musik/Chibi.mp3"></audio>
+  <img id="sticker-chibi-2" class="chibi" src="img/background/chibi2.png" alt="Chibi"
+    style="width:80px;bottom:20px;left:20px;transform:rotate(-8deg)">
+  <audio id="chibi-voice-2" src="musik/Chibi.mp3"></audio>
+
+  <div class="reveal">
+    <div class="section-label">/ 01 — WHO AM I</div>
+    <h2 class="section-title" style="margin-bottom:60px">About Me</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start" class="reveal about-grid">
+    <div style="grid-column:span 1">
+      <img src="img/profil/profil1.jpg" alt="Mikhayl"
+        style="width:100%;border-radius:16px;object-fit:cover;filter:grayscale(0.2) contrast(1.05);transition:filter 0.3s"
+        onmouseover="this.style.filter='grayscale(0) contrast(1)'"
+        onmouseout="this.style.filter='grayscale(0.2) contrast(1.05)'">
+    </div>
+    <div>
+      <div class="about-card reveal-right">
+        <div class="about-num">01</div>
+        <h3 id="about-typewriter" class="tw-cursor" style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:16px;color:var(--green)"></h3>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:14px;font-size:0.95rem">
+          Hanya seorang pelajar yang masih muda kelahiran Jakarta yang senang mengeksplorasi teknologi atau hal-hal baru, seperti mempelajari komputer, linux, design grafis, fotografi/videografi, dan lain sebagainya..
+        </p>
+        <p style="color:var(--text-muted);line-height:1.8;font-size:0.95rem">
+          Fokus gue yaitu berusaha ngembangin skill-skill yang gue minati. Oh iya, Mikhayl itu nama samaran.. Hehe :)
+        </p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px">
+          <span class="card-tag">Jakarta 🗺️</span>
+          <span class="card-tag">Student 📚</span>
+          <span class="card-tag">Creator ✨</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PERSONALITY SECTION 2 -->
+<!-- ═══════════════════════════════════════ -->
+<section id="person" style="padding:100px 24px;max-width:1100px;margin:0 auto;position:relative">
+
+  <img id="sticker-chibi-3" class="chibi" src="img/background/chibi4.png" alt="Chibi"
+    style="width:90px;top:-10px;left:40px;transform:rotate(-12deg)">
+  <audio id="chibi-voice-3" src="musik/Chibi.mp3"></audio>
+  <img id="sticker-chibi-4" class="chibi" src="img/background/chibi3.png" alt="Chibi"
+    style="width:80px;bottom:20px;right:20px;transform:rotate(10deg)">
+  <audio id="chibi-voice-4" src="musik/Chibi.mp3"></audio>
+
+  <div class="reveal" style="text-align:right">
+    <div class="section-label">/ 02 — MY VIBE</div>
+    <h2 class="section-title" style="margin-bottom:60px">Personality</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+    <div class="reveal-left">
+      <div class="about-card">
+        <div class="about-num">02</div>
+        <h3 id="personality-typewriter" class="tw-cursor" style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:16px;color:var(--green)"></h3>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:14px;font-size:0.95rem">
+          Gue demen banget ngulik teknologi, desain sama editing.
+        </p>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:14px;font-size:0.95rem">
+          Di luar desain dan editing, hobi gue biasa aja—kadang mainin komputer, buka instagram, atau sekedar ngulik hal random kayak belajar linux, hacking, dll yang bikin penasaran. Bosen parah! <em>temen aja cuma dikit</em>
+        </p>
+        <p style="color:var(--text-muted);line-height:1.8;font-size:0.95rem">
+          Yahh.. walaupun sering natap layar, gue tetap waras yah.
+        </p>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <img src="img/profil/profil2.jpg" alt="Mikhayl"
+        style="width:100%;border-radius:16px;object-fit:cover;filter:grayscale(0.2) contrast(1.05);transition:filter 0.3s"
+        onmouseover="this.style.filter='grayscale(0) contrast(1)'"
+        onmouseout="this.style.filter='grayscale(0.2) contrast(1.05)'">
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- DAILY LIFE SECTION 3 -->
+<!-- ═══════════════════════════════════════ -->
+<section id="daily" style="padding:100px 24px;max-width:1100px;margin:0 auto;position:relative">
+
+  <img id="sticker-chibi-5" class="chibi" src="img/background/chibi5.png" alt="Chibi"
+    style="width:90px;top:-10px;right:40px;transform:rotate(8deg)">
+  <audio id="chibi-voice-5" src="musik/Chibi.mp3"></audio>
+  <img id="sticker-chibi-6" class="chibi" src="img/background/chibi2.png" alt="Chibi"
+    style="width:80px;bottom:20px;left:20px;transform:rotate(-10deg)">
+  <audio id="chibi-voice-6" src="musik/Chibi.mp3"></audio>
+
+  <div class="reveal">
+    <div class="section-label">/ 03 — EVERYDAY</div>
+    <h2 class="section-title" style="margin-bottom:60px">Daily Life</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+    <div>
+      <img src="img/profil/profil3.png" alt="Mikhayl"
+        style="width:100%;border-radius:16px;object-fit:cover;filter:grayscale(0.2) contrast(1.05);transition:filter 0.3s"
+        onmouseover="this.style.filter='grayscale(0) contrast(1)'"
+        onmouseout="this.style.filter='grayscale(0.2) contrast(1.05)'">
+    </div>
+    <div class="reveal-right">
+      <div class="about-card">
+        <div class="about-num">03</div>
+        <h3 id="daily-typewriter" class="tw-cursor" style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:16px;color:var(--green)"></h3>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:14px;font-size:0.95rem">
+          Mungkin banyak yang ngira gue wibu.. tapi seriusan, gue cuma sekedar <em>Interest</em> aja sama gayanya dan bahkan jarang nonton anime
+        </p>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:14px;font-size:0.95rem">
+          Keseharian gw biasa aja soalnya kebanyakan di Pesantren nih, kalau di rumah sih ngebosenin banget. Gak bisa keluar rumah dan hangout bebas <em>ya karena gak ada temen</em>
+        </p>
+        <p style="color:var(--text-muted);line-height:1.8;font-size:0.95rem">
+          Intinya hidup di gua kayak kanvas, tinggal coret aja–asal jangan keluar dari batasan kanvas
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAMERAN / DISPLAY SECTION -->
+<!-- ═══════════════════════════════════════ -->
+<section id="projects" style="padding:100px 24px;max-width:1100px;margin:0 auto">
+  <div class="reveal">
+    <div class="section-label">/ 04 — PAMERAN</div>
+    <h2 class="section-title">Display</h2>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-top:8px;margin-bottom:48px">
+      Hal-hal yang pengen gw share & ceritain
+    </p>
+  </div>
+  <div id="pameran-grid" class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px"></div>
+</section>
+
+<!-- PAMERAN DETAIL PAGE -->
+<section id="pameran-page" class="hidden" style="max-width:900px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">
+    <h1 id="pameran-title" style="font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.5rem);font-weight:800;color:var(--green)"></h1>
+    <button onclick="backToHome()" class="pameran-back">← Back</button>
+  </div>
+  <div class="media-wrapper" style="margin-bottom:24px;position:relative"></div>
+  <div id="pameran-meta" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);letter-spacing:2px;margin-bottom:24px"></div>
+  <article id="pameran-content" style="color:var(--text-muted);line-height:1.9;font-size:0.95rem" class="space-y-4"></article>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- GITHUB SECTION — NEW! -->
+<!-- ═══════════════════════════════════════ -->
+<section id="github" style="padding:100px 24px;max-width:1100px;margin:0 auto">
+  <div class="reveal">
+    <div class="section-label">/ 05 — OPEN SOURCE</div>
+    <h2 class="section-title">GitHub Projects</h2>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-top:8px;margin-bottom:48px">
+      Project & eksperimen yang gw build dan share
+    </p>
+  </div>
+
+  <!-- GitHub profile strip -->
+  <div class="reveal" style="background:var(--card);border-radius:16px;padding:24px 28px;margin-bottom:32px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;border:1px solid var(--border)">
+    <img src="img/profil/profil.jpg" alt="GitHub" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--green-dim)">
+    <div>
+      <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem">mikhayl</div>
+      <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);letter-spacing:2px;margin-top:2px">github.com/mikhayl</div>
+    </div>
+    <div style="flex:1"></div>
+    <a href="https://github.com/mikhayl" target="_blank" class="support-btn" style="font-size:0.78rem;padding:10px 22px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      View Profile
+    </a>
+  </div>
+
+  <!-- Repo cards — fetched live from GitHub API -->
+  <div id="github-repos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+    <!-- skeleton loaders -->
+    <div class="github-card gh-skeleton" style="height:150px"></div>
+    <div class="github-card gh-skeleton" style="height:150px;transition-delay:0.1s"></div>
+    <div class="github-card gh-skeleton" style="height:150px;transition-delay:0.2s"></div>
+  </div>
+
+  <!-- Contribution graph placeholder -->
+  <div class="reveal" style="margin-top:40px;background:var(--card);border-radius:16px;padding:28px;border:1px solid var(--border)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+      <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:2px;color:var(--text-muted)">CONTRIBUTION ACTIVITY</span>
+      <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:0.6rem;color:var(--text-muted)">
+        Less
+        <div class="contrib-cell"></div>
+        <div class="contrib-cell l1"></div>
+        <div class="contrib-cell l2"></div>
+        <div class="contrib-cell l3"></div>
+        <div class="contrib-cell l4"></div>
+        More
+      </div>
+    </div>
+    <div id="contrib-graph" style="overflow-x:auto"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SKILLS SECTION -->
+<!-- ═══════════════════════════════════════ -->
+<section id="otherskills" style="padding:100px 24px;max-width:1100px;margin:0 auto">
+  <div class="reveal">
+    <div class="section-label">/ 06 — EXPERTISE</div>
+    <h2 class="section-title" style="margin-bottom:48px">Main Skills</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px">
+    <div class="skill-item reveal delay-1"
+      data-title="Videografi / Fotografi"
+      data-desc="Menguasai fotografi & videografi, pencahayaan, komposisi, dan pengambilan gambar dan video yang cukup profesional.">
+      <img src="https://img.icons8.com/color/96/camera.png" style="width:44px;height:44px;margin:0 auto 12px;display:block">
+      <div style="font-family:var(--font-display);font-weight:600;font-size:0.9rem">Videografi / Foto</div>
+    </div>
+    <div class="skill-item reveal delay-2"
+      data-title="Editing"
+      data-desc="Kemampuan editing desain, video & foto menggunakan software seperti alight motion.">
+      <img src="https://img.icons8.com/color/96/video.png" style="width:44px;height:44px;margin:0 auto 12px;display:block">
+      <div style="font-family:var(--font-display);font-weight:600;font-size:0.9rem">Editing</div>
+    </div>
+    <div class="skill-item reveal delay-3"
+      data-title="Graphic Design"
+      data-desc="Desain grafis kreatif, ilustrasi, branding, dan pembuatan konten visual menarik.">
+      <img src="https://img.icons8.com/color/96/paint-palette.png" style="width:44px;height:44px;margin:0 auto 12px;display:block">
+      <div style="font-family:var(--font-display);font-weight:600;font-size:0.9rem">Graphic Design</div>
+    </div>
+    <div class="skill-item reveal delay-4"
+      data-title="Computer"
+      data-desc="Kemampuan menggunakan komputer, software, internet, dan dasar teknologi seperti Linux untuk kebutuhan kerja & produktivitas.">
+      <img src="https://cdn-icons-png.flaticon.com/512/1006/1006363.png" style="width:44px;height:44px;margin:0 auto 12px;display:block">
+      <div style="font-family:var(--font-display);font-weight:600;font-size:0.9rem">Computer</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILL MODAL -->
+<div id="skill-modal" class="hidden">
+  <div id="modal-content">
+    <button id="close-modal" class="modal-close">&times;</button>
+    <div class="section-label" style="margin-bottom:4px">Skill Detail</div>
+    <h3 id="modal-title" style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:12px"></h3>
+    <p id="modal-desc" style="color:var(--text-muted);line-height:1.7;font-size:0.9rem"></p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CONTACT / SUPPORT SECTION -->
+<!-- ═══════════════════════════════════════ -->
+<section id="contact" style="padding:120px 24px;text-align:center;max-width:700px;margin:0 auto">
+  <div class="reveal">
+    <div class="section-label">/ 07 — SUPPORT</div>
+    <h2 class="section-title" style="margin-bottom:16px">Support Me!</h2>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:40px;font-size:0.95rem">
+      Suka sama karya atau project gue? Lo bisa dukung gue lewat <em>trakteer</em> biar tetap semangat bikin hal-hal baru! ☕✨
+    </p>
+    <a id="message-btn" href="https://trakteer.id/mikhayll" target="_blank" class="support-btn">
+      ☕ &nbsp;Support via Trakteer
+    </a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════ -->
+<footer>
+  <p>&copy; 2025 <span>Mikhayl</span>. Crafted with passion & late nights.</p>
+  <p style="margin-top:6px;font-size:0.55rem">Try typing secret codes... 👀</p>
+</footer>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- EASTER EGG POPUP -->
+<!-- ═══════════════════════════════════════ -->
+<div id="easter-egg" class="hidden">
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(12px)" id="blur-bg"></div>
+  <div class="easter-box" id="easter-popup-box">
+    <div class="easter-title">🎉 Easter Egg Found!</div>
+    <p id="easter-text" style="color:var(--text-muted);margin-bottom:16px;line-height:1.7;font-size:0.9rem;white-space:pre-line"></p>
+    <img id="easter-img" class="hidden" style="max-height:220px;width:100%;object-fit:cover;border-radius:10px;margin-bottom:16px">
+    <button id="close-easter" class="support-btn" style="font-size:0.8rem;padding:10px 24px">Close</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- RASA POPUP -->
+<!-- ═══════════════════════════════════════ -->
+<div id="rasa-popup" class="hidden">
+  <div style="background:var(--card);border:1px solid rgba(57,255,20,0.3);border-radius:16px;padding:28px;max-width:360px;width:calc(100% - 40px);text-align:center">
+    <div style="font-size:1.5rem;margin-bottom:12px">💚</div>
+    <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8;margin-bottom:8px">
+      Kadang rasa nggak perlu diucapin.
+    </p>
+    <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8;margin-bottom:8px">
+      Dia tumbuh, diem-diem, dan tetap ada.
+    </p>
+    <p style="font-size:0.9rem;line-height:1.8;margin-bottom:20px">
+      Dan yaa gw suka ama <b><em>dia</em></b>..
+    </p>
+    <button id="close-rasa" class="support-btn" style="font-size:0.8rem;padding:10px 24px">Tutup</button>
+  </div>
+</div>
+
+
+<!-- IMAGE MODAL -->
+<div id="image-modal">
+  <img id="modal-img" alt="">
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- DATA PAMERAN -->
+<!-- ═══════════════════════════════════════ -->
+<script src="js/data-pameran.js"></script>
+<script src="js/spa-pameran.js"></script>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- MAIN SCRIPT -->
+<!-- ═══════════════════════════════════════ -->
+<script>
+// ─── PRELOADER ───
+const MIN_LOAD = 2700;
+let pageLoaded = false;
+let preloaderDone = false;
+
+function hidePreloader() {
+  const pre = document.getElementById('preloader');
+  if (pre && !preloaderDone) {
+    pre.style.opacity = '0';
+    setTimeout(() => {
+      pre.style.display = 'none';
+      preloaderDone = true;
+      showMusicPopup();
+    }, 600);
+  }
+}
+
+window.addEventListener('load', () => {
+  const elapsed = Date.now() - performance.timing.navigationStart;
+  if (elapsed < MIN_LOAD) setTimeout(hidePreloader, MIN_LOAD - elapsed);
+  else hidePreloader();
+});
+
+
+// ─── HAMBURGER MENU ───
+document.getElementById('ham-btn').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+// close mobile menu on link click
+document.querySelectorAll('#mobile-menu .nav-link').forEach(l => {
+  l.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+});
+
+
+// ─── MUSIC ───
+const audio = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-toggle');
+let isPlaying = false;
+
+function stopAllAudio() {
+  document.querySelectorAll('audio').forEach(a => {
+    if (a !== audio && !a.paused) { a.pause(); a.currentTime = 0; }
+  });
+  if (window.currentEasterEggAudio && !window.currentEasterEggAudio.paused) {
+    window.currentEasterEggAudio.pause();
+    window.currentEasterEggAudio.currentTime = 0;
+  }
+}
+
+musicBtn.addEventListener('click', () => {
+  if (!isPlaying) {
+    stopAllAudio();
+    audio.play();
+    musicBtn.textContent = '⏸';
+    musicBtn.classList.add('playing');
+    isPlaying = true;
+  } else {
+    audio.pause();
+    musicBtn.textContent = '▶';
+    musicBtn.classList.remove('playing');
+    isPlaying = false;
+  }
+});
+
+// Music popup
+function showMusicPopup() {
+  document.getElementById('music-popup').classList.add('visible');
+}
+
+document.getElementById('music-ok').addEventListener('click', () => {
+  stopAllAudio();
+  audio.play();
+  musicBtn.textContent = '⏸';
+  musicBtn.classList.add('playing');
+  isPlaying = true;
+  document.getElementById('music-popup').classList.remove('visible');
+});
+
+document.getElementById('music-close').addEventListener('click', () => {
+  document.getElementById('music-popup').classList.remove('visible');
+});
+
+
+// ─── SCROLL ANIMATIONS ───
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('active');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revealObserver.observe(el));
+
+
+// ─── SMOOTH SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+
+
+// ─── ACTIVE NAV ───
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.pageYOffset >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+  });
+});
+
+
+// ─── TYPEWRITER ───
+function typewriter(elId, text, stopAt, speed = 100) {
+  let i = 0, deleting = false;
+  const el = document.getElementById(elId);
+  if (!el) return;
+  function tick() {
+    if (!deleting && i <= text.length) {
+      el.textContent = text.substring(0, i++);
+      setTimeout(tick, speed);
+    } else if (deleting && i > stopAt) {
+      el.textContent = text.substring(0, i--);
+      setTimeout(tick, speed / 2);
+    } else {
+      deleting = !deleting;
+      setTimeout(tick, 600);
+    }
+  }
+  tick();
+}
+typewriter('about-typewriter', "Hi, I'm Mikhayl 👋", 2);
+setTimeout(() => typewriter('personality-typewriter', "Kebiasannya apanih!? 🎭", 6), 800);
+setTimeout(() => typewriter('daily-typewriter', "Sangat membosankan 🎈", 6), 1500);
+
+
+// ─── SKILL MODAL ───
+const skillModal = document.getElementById('skill-modal');
+const modalContent = document.getElementById('modal-content');
+document.querySelectorAll('.skill-item').forEach(s => {
+  s.addEventListener('click', () => {
+    document.getElementById('modal-title').textContent = s.dataset.title;
+    document.getElementById('modal-desc').textContent = s.dataset.desc;
+    skillModal.classList.remove('hidden');
+    setTimeout(() => {
+      modalContent.style.transform = 'scale(1)';
+      modalContent.style.opacity = '1';
+    }, 10);
+  });
+});
+document.getElementById('close-modal').addEventListener('click', () => skillModal.classList.add('hidden'));
+skillModal.addEventListener('click', e => { if (e.target === skillModal) skillModal.classList.add('hidden'); });
+
+
+// ─── CHIBI VOICES ───
+function setupChibi(stickerId, voiceId) {
+  const sticker = document.getElementById(stickerId);
+  const voice = document.getElementById(voiceId);
+  if (!sticker || !voice) return;
+  const start = () => { stopAllAudio(); voice.currentTime = 0; voice.play(); };
+  const stop = () => { voice.pause(); voice.currentTime = 0; };
+  sticker.addEventListener('mousedown', start);
+  sticker.addEventListener('mouseup', stop);
+  sticker.addEventListener('mouseleave', stop);
+  sticker.addEventListener('touchstart', e => { e.preventDefault(); start(); });
+  sticker.addEventListener('touchend', stop);
+}
+[1,2,3,4,5,6].forEach(i => setupChibi(`sticker-chibi-${i}`, `chibi-voice-${i}`));
+
+
+// ─── FIREWORKS ───
+const canvas = document.getElementById('fireworks-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+let particles = [], fireworkParts = [], isAnimFW = false;
+
+function spawnStar() {
+  if (particles.length < 5) particles.push({
+    x: Math.random() * canvas.width, y: -10,
+    r: Math.random() * 2 + 1, speed: Math.random() * 1.5 + 0.5,
+    alpha: Math.random() * 0.5 + 0.3
+  });
+}
+
+function createFirework(x, y) {
+  const hue = Math.random() * 360;
+  for (let i = 0; i < 60; i++) {
+    fireworkParts.push({
+      x, y, r: Math.random() * 2.5 + 1,
+      color: `hsl(${hue},100%,60%)`,
+      vx: (Math.random() - 0.5) * 12,
+      vy: (Math.random() - 0.5) * 12,
+      alpha: 1, decay: Math.random() * 0.025 + 0.01
+    });
+  }
+}
+
+function animLoop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!isAnimFW) spawnStar();
+  particles = particles.filter(p => {
+    p.y += p.speed; p.alpha -= 0.0015;
+    if (p.alpha <= 0 || p.y > canvas.height) return false;
+    ctx.globalAlpha = p.alpha;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = '#fff'; ctx.fill();
+    return true;
+  });
+  fireworkParts = fireworkParts.filter(f => {
+    f.x += f.vx; f.y += f.vy; f.alpha -= f.decay;
+    if (f.alpha <= 0) return false;
+    ctx.globalAlpha = f.alpha;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+    ctx.fillStyle = f.color; ctx.fill();
+    return true;
+  });
+  if (!fireworkParts.length) isAnimFW = false;
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animLoop);
+}
+animLoop();
+
+// support button fireworks
+document.getElementById('message-btn').addEventListener('click', e => {
+  e.preventDefault();
+  isAnimFW = true;
+  const rect = e.target.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 4; i++) setTimeout(() => createFirework(cx + (Math.random()-.5)*80, cy + (Math.random()-.5)*80), i*150);
+  setTimeout(() => window.open(e.target.href, '_blank'), 1600);
+});
+
+
+// ─── EASTER EGGS (keyboard) ───
+const easterEgg = document.getElementById('easter-egg');
+const closeEaster = document.getElementById('close-easter');
+const easterText = document.getElementById('easter-text');
+const easterImg = document.getElementById('easter-img');
+let kBuffer = '';
+
+const commands = {
+  credit: { text: 'Thanks & Credit :\nBacksong from - About You (The 1975)\n*Music used for personal, non-commercial purposes only.' },
+  crush: {
+    text: 'Crush gwehj.. 🤧🙃',
+    img: 'img/easter/crush.jpg',
+    action: () => {
+      stopAllAudio();
+      const a = new Audio('musik/crush.mp3'); a.play();
+      window.currentEasterEggAudio = a;
+    }
+  },
+  sayangku: {
+    text: 'My bini kesayangannn.. 🤧🙃',
+    img: 'img/easter/Sayangku.png',
+    action: () => {
+      stopAllAudio();
+      const a = new Audio('musik/crush.mp3'); a.play();
+      window.currentEasterEggAudio = a;
+    }
+  },
+  oshi: {
+    text: 'Oshi gwehj.. 🤧🙃',
+    action: () => {
+      stopAllAudio();
+      const vid = document.createElement('video');
+      vid.src = 'img/easter/oshi.mp4';
+      vid.controls = true; vid.autoplay = true;
+      vid.style.cssText = 'max-width:100%;border-radius:10px;margin-bottom:12px';
+      const box = document.getElementById('easter-popup-box');
+      box.querySelector('video')?.remove();
+      easterImg.classList.add('hidden');
+      box.insertBefore(vid, document.getElementById('close-easter'));
+      window.currentEasterEggVideo = vid;
+    }
+  },
+  // NEW EASTER EGG: konami code triggers
+  matrix: {
+    text: 'You found the Matrix mode! 🟩\nGlitch reality initiated...',
+    action: () => {
+      document.body.style.fontFamily = 'var(--font-mono)';
+      document.body.style.filter = 'hue-rotate(120deg)';
+      setTimeout(() => { document.body.style.filter = ''; document.body.style.fontFamily = ''; }, 4000);
+    }
+  },
+  linux: {
+    text: '$ whoami\nmikhayl\n$ ls skills/\nlinux/ coding/ hacking/ design/\n$ sudo apt install creativity\n[OK] Creativity installed! 🚀',
+  },
+};
+
+document.addEventListener('keydown', e => {
+  kBuffer += e.key.toLowerCase();
+  if (kBuffer.length > 12) kBuffer = kBuffer.slice(-12);
+  for (const cmd in commands) {
+    if (kBuffer.includes(cmd)) {
+      showEasterEgg(commands[cmd]);
+      kBuffer = '';
+      break;
+    }
+  }
+});
+
+// KONAMI CODE easter egg: ↑↑↓↓←→←→ba
+let konamiSeq = [];
+const KONAMI = ['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];
+document.addEventListener('keydown', e => {
+  konamiSeq.push(e.key.toLowerCase());
+  if (konamiSeq.length > 10) konamiSeq.shift();
+  if (konamiSeq.join(',') === KONAMI.join(',')) {
+    konamiSeq = [];
+    const flash = document.getElementById('konami-flash');
+    flash.style.opacity = '1';
+    setTimeout(() => flash.style.opacity = '0', 200);
+    showEasterEgg({ text: '🕹️ KONAMI CODE ACTIVATED!\n+30 lives granted!\nSecret: gw tahu lo penasaran 👀' });
+    confetti({ particleCount: 150, spread: 120, origin: { y: 0.5 } });
+  }
+});
+
+function showEasterEgg(cmd) {
+  easterText.textContent = cmd.text || '';
+  easterImg.classList.add('hidden');
+  document.getElementById('easter-popup-box').querySelector('video')?.remove();
+  if (cmd.img) { easterImg.src = cmd.img; easterImg.classList.remove('hidden'); }
+  if (cmd.action) cmd.action();
+  easterEgg.classList.remove('hidden');
+}
+
+closeEaster.addEventListener('click', () => {
+  easterEgg.classList.add('hidden');
+  stopAllAudio();
+  if (window.currentEasterEggVideo) {
+    window.currentEasterEggVideo.pause();
+    window.currentEasterEggVideo.remove();
+    delete window.currentEasterEggVideo;
+  }
+});
+document.getElementById('blur-bg').addEventListener('click', () => closeEaster.click());
+
+
+// ─── RASA EASTER EGG ───
+let rasaClick = 0;
+document.addEventListener('click', e => {
+  if (e.target.id === 'easter-rasa') {
+    if (++rasaClick >= 5) {
+      document.getElementById('rasa-popup').classList.remove('hidden');
+      rasaClick = 0;
+    }
+  }
+  if (e.target.id === 'close-rasa') document.getElementById('rasa-popup').classList.add('hidden');
+});
+
+
+// ─── IMAGE MODAL ───
+const imgModal = document.getElementById('image-modal');
+imgModal.addEventListener('click', () => imgModal.style.display = 'none');
+
+
+// ─── GITHUB API ───
+async function loadGitHubRepos() {
+  const container = document.getElementById('github-repos');
+  const username = 'mikhayl'; // ganti jika username GitHub berbeda
+
+  // language colors
+  const langColors = {
+    JavaScript: '#f1e05a', Python: '#3572A5', HTML: '#e34c26',
+    CSS: '#563d7c', TypeScript: '#2b7489', Shell: '#89e051',
+    PHP: '#4F5D95', Java: '#b07219', 'C++': '#f34b7d',
+    Go: '#00ADD8', Rust: '#dea584', default: '#8892b0'
+  };
+
+  try {
+    const res = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`);
+    if (!res.ok) throw new Error('GitHub API failed');
+    const repos = await res.json();
+
+    // update profile link
+    document.getElementById('hero-github-link').href = `https://github.com/${username}`;
+
+    container.innerHTML = repos.filter(r => !r.fork).slice(0, 6).map(repo => `
+      <a href="${repo.html_url}" target="_blank" class="github-card reveal" style="text-decoration:none;color:inherit">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;margin-bottom:4px">${repo.name}</div>
+            <p style="color:var(--text-muted);font-size:0.78rem;line-height:1.5">${repo.description || 'No description'}</p>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          ${repo.language ? `<div style="display:flex;align-items:center;gap:6px">
+            <span class="lang-dot" style="background:${langColors[repo.language]||langColors.default}"></span>
+            <span class="github-stat">${repo.language}</span>
+          </div>` : ''}
+          <div style="display:flex;align-items:center;gap:4px" class="github-stat">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            ${repo.stargazers_count}
+          </div>
+          <div style="display:flex;align-items:center;gap:4px" class="github-stat">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/></svg>
+            ${repo.forks_count} forks
+          </div>
+        </div>
+      </a>
+    `).join('');
+
+    // re-observe new reveals
+    container.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  } catch (err) {
+    // fallback manual cards
+    container.innerHTML = `
+      <div class="github-card" style="grid-column:1/-1;text-align:center;padding:40px">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);letter-spacing:2px">
+          📡 Untuk lihat project GitHub terbaru, visit:<br>
+          <a href="https://github.com/mikhayl" target="_blank" style="color:var(--green);margin-top:8px;display:inline-block">github.com/mikhayl</a>
+        </div>
+      </div>
+    `;
+  }
+}
+
+// Generate contribution graph (visual only)
+function generateContribGraph() {
+  const container = document.getElementById('contrib-graph');
+  const weeks = 52;
+  const days = 7;
+  let html = '<div style="display:flex;gap:3px">';
+  for (let w = 0; w < weeks; w++) {
+    html += '<div style="display:flex;flex-direction:column;gap:3px">';
+    for (let d = 0; d < days; d++) {
+      const r = Math.random();
+      const cls = r > 0.85 ? 'l4' : r > 0.65 ? 'l3' : r > 0.45 ? 'l2' : r > 0.25 ? 'l1' : '';
+      html += `<div class="contrib-cell ${cls}" title="activity"></div>`;
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// Init
+loadGitHubRepos();
+generateContribGraph();
+
+
+// ─── CONSOLE EASTER EGG ───
+console.log('%c🕵️ Secret Unlocked!', 'color:#39FF14;font-size:18px;font-weight:bold;font-family:monospace');
+console.log('%cHalo! Lu penasaran ya buka console? This is a dev easter egg! 😎', 'color:#22c55e;font-size:13px');
+console.log('%cMasih ada lagi easter egg nih! Coba ketik: credit, crush, oshi, matrix, linux... atau coba Konami Code! 👾', 'color:#22c55e;font-size:11px');
+console.log('%c↑↑↓↓←→←→BA', 'color:#39FF14;font-size:14px;font-weight:bold;font-family:monospace;letter-spacing:3px');
+</script>
+
+</body>
+</html>
